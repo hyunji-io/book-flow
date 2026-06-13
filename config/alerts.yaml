@@ -1,0 +1,11 @@
+# Book-Flow 알림 설정
+#
+# webhook_url: 알림을 전송할 웹훅 엔드포인트
+#   - Grafana AlertManager: http://<alertmanager-host>:<port>/api/v2/alerts
+#   - 기타 외부 알림 채널 (Slack, PagerDuty 등)도 동일한 형식으로 설정 가능
+#
+# 환경 변수 ALERT_WEBHOOK_URL이 설정되면 이 값보다 우선합니다.
+
+alerts:
+  webhook_url: "http://alertmanager.monitoring.svc.cluster.local:9093/api/v2/alerts"
+  channel: "grafana"

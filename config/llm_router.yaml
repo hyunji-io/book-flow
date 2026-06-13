@@ -1,0 +1,16 @@
+# LLM Router A/B 테스트 설정
+#
+# 코드 재배포 없이 이 파일만 수정하여 실험 비율을 조정할 수 있습니다.
+# weight 합계는 반드시 1.0이어야 합니다.
+#
+# strategy: hash_mod — user_id MD5 해시 mod 100 기반 결정론적 분기
+
+llm_router:
+  strategy: hash_mod
+  clients:
+    exaone:
+      endpoint: "http://vllm-exaone.book-flow-llm.svc.cluster.local:8000"
+      weight: 0.5
+    llama:
+      endpoint: "http://vllm-llama.book-flow-llm.svc.cluster.local:8000"
+      weight: 0.5

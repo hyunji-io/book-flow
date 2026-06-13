@@ -1,0 +1,11 @@
+# Book-Flow 개발/테스트 의존성
+-r requirements.txt
+
+pytest==8.2.0
+pytest-asyncio==0.23.6
+pytest-cov==5.0.0
+hypothesis==6.100.1
+fakeredis>=2.26.0
+
+# Airflow (별도 환경에서 설치 권장 — 의존성 충돌 방지)
+# apache-airflow==2.9.1
